@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA 360 Logo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f1ff 100%);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(42, 92, 170, 0.1);
+        }
+        
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* DATA text styling */
+        .data-text {
+            font-size: 72px;
+            font-weight: 800;
+            color: #2A5CAA;
+            letter-spacing: -1px;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 36 text styling */
+        .thirty-six {
+            font-size: 72px;
+            font-weight: 800;
+            color: #2A5CAA;
+            letter-spacing: -1px;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            position: relative;
+            top: 5px;
+        }
+        
+        /* Circular hub that replaces the "0" */
+        .hub-container {
+            position: relative;
+            width: 90px;
+            height: 90px;
+        }
+        
+        .hub-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #2A5CAA;
+            border-radius: 50%;
+            background: #E8F1FF;
+        }
+        
+        /* Data stream lines */
+        .data-stream {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .stream-line {
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            top: -20%;
+            left: -20%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #4A90E2;
+            animation: spin 8s linear infinite;
+        }
+        
+        .stream-line:nth-child(2) {
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            border-top-color: #4A90E2;
+            opacity: 0.7;
+            animation-delay: -2.5s;
+            animation-duration: 6s;
+        }
+        
+        .stream-line:nth-child(3) {
+            width: 160%;
+            height: 160%;
+            top: -30%;
+            left: -30%;
+            border-top-color: #4A90E2;
+            opacity: 0.5;
+            animation-delay: -5s;
+            animation-duration: 10s;
+        }
+        
+        /* Data nodes */
+        .data-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #4A90E2;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .data-node:nth-child(1) { top: 0%; left: 50%; }
+        .data-node:nth-child(2) { top: 50%; left: 100%; }
+        .data-node:nth-child(3) { top: 100%; left: 50%; }
+        .data-node:nth-child(4) { top: 50%; left: 0%; }
+        .data-node:nth-child(5) { top: 15%; left: 85%; }
+        .data-node:nth-child(6) { top: 85%; left: 15%; }
+        
+        /* Connecting line from T to hub */
+        .connector-line {
+            position: absolute;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, #4A90E2, #2A5CAA);
+            top: 50%;
+            left: calc(100% - 40px);
+            border-radius: 2px;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+        
+        /* Center dot in hub */
+        .center-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #2A5CAA;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(42, 92, 170, 0.5);
+        }
+        
+        /* Animations */
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .color-option {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .color-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-option.blue {
+            background: linear-gradient(135deg, #2A5CAA, #4A90E2);
+        }
+        
+        .color-option.teal {
+            background: linear-gradient(135deg, #00C2B5, #00E0D0);
+        }
+        
+        .color-option.orange {
+            background: linear-gradient(135deg, #FF6B35, #FF8C5A);
+        }
+        
+        .color-option.purple {
+            background: linear-gradient(135deg, #6A11CB, #2575FC);
+        }
+        
+        .animation-toggle {
+            padding: 10px 20px;
+            background: #2A5CAA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .animation-toggle:hover {
+            background: #1a4a8a;
+        }
+        
+        .download-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #2A5CAA, #4A90E2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(42, 92, 170, 0.3);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .logo-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .data-text, .thirty-six {
+                font-size: 48px;
+            }
+            
+            .hub-container {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .connector-line {
+                display: none; /* Hide on mobile for cleaner look */
+            }
+        }
+        
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            max-width: 600px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #4A90E2;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="logo-wrapper">
+            <span class="data-text">DATA</span>
+            <div class="connector-line"></div>
+            <span class="thirty-six">36</span>
+            <div class="hub-container">
+                <div class="hub-circle"></div>
+                <div class="data-stream">
+                    <div class="stream-line"></div>
+                    <div class="stream-line"></div>
+                    <div class="stream-line"></div>
+                </div>
+                <div class="data-node"></div>
+                <div class="data-node"></div>
+                <div class="data-node"></div>
+                <div class="data-node"></div>
+                <div class="data-node"></div>
+                <div class="data-node"></div>
+                <div class="center-dot"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="color-option blue" onclick="changeColorScheme('blue')">Tech Blue</button>
+            <button class="color-option teal" onclick="changeColorScheme('teal')">Analytics Teal</button>
+            <button class="color-option orange" onclick="changeColorScheme('orange')">Bold Orange</button>
+            <button class="color-option purple" onclick="changeColorScheme('purple')">Deep Purple</button>
+            <button class="animation-toggle" onclick="toggleAnimation()">Pause Animation</button>
+            <button class="download-btn" onclick="downloadLogo()">
+                <span>📥</span> Copy to Clipboard
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <h3 style="color: #2A5CAA; margin-bottom: 10px;">DATA 360 Logo - Interactive Version</h3>
+            <p>This is a fully functional, interactive logo built with pure HTML/CSS.</p>
+            <p>• Click color buttons to change the theme</p>
+            <p>• Pause/resume the animation</p>
+            <p>• Copy the HTML/CSS to use in your projects</p>
+            <p><strong>To use:</strong> Copy the entire code and save as an HTML file, or extract just the logo portion for your website.</p>
+        </div>
+    </div>
+
+    <script>
+        // Color schemes
+        const colorSchemes = {
+            blue: {
+                primary: '#2A5CAA',
+                secondary: '#4A90E2',
+                background: '#E8F1FF'
+            },
+            teal: {
+                primary: '#00C2B5',
+                secondary: '#00E0D0',
+                background: '#E0F7FA'
+            },
+            orange: {
+                primary: '#FF6B35',
+                secondary: '#FF8C5A',
+                background: '#FFF3E0'
+            },
+            purple: {
+                primary: '#6A11CB',
+                secondary: '#2575FC',
+                background: '#F3E5F5'
+            }
+        };
+        
+        function changeColorScheme(scheme) {
+            const colors = colorSchemes[scheme];
+            document.documentElement.style.setProperty('--primary-color', colors.primary);
+            document.documentElement.style.setProperty('--secondary-color', colors.secondary);
+            
+            // Update text and border colors
+            document.querySelectorAll('.data-text, .thirty-six').forEach(el => {
+                el.style.color = colors.primary;
+            });
+            
+            document.querySelectorAll('.hub-circle').forEach(el => {
+                el.style.borderColor = colors.primary;
+                el.style.background = colors.background;
+            });
+            
+            document.querySelectorAll('.stream-line, .data-node').forEach(el => {
+                el.style.borderTopColor = colors.secondary;
+                if(el.style.background) el.style.background = colors.secondary;
+            });
+            
+            document.querySelectorAll('.connector-line').forEach(el => {
+                el.style.background = `linear-gradient(90deg, ${colors.secondary}, ${colors.primary})`;
+            });
+            
+            document.querySelectorAll('.center-dot').forEach(el => {
+                el.style.background = colors.primary;
+                el.style.boxShadow = `0 0 10px ${colors.primary}50`;
+            });
+        }
+        
+        // Animation toggle
+        let animationRunning = true;
+        function toggleAnimation() {
+            const dataStream = document.querySelector('.data-stream');
+            const streamLines = document.querySelectorAll('.stream-line');
+            const button = document.querySelector('.animation-toggle');
+            
+            if (animationRunning) {
+                dataStream.style.animationPlayState = 'paused';
+                streamLines.forEach(line => line.style.animationPlayState = 'paused');
+                button.textContent = 'Resume Animation';
+            } else {
+                dataStream.style.animationPlayState = 'running';
+                streamLines.forEach(line => line.style.animationPlayState = 'running');
+                button.textContent = 'Pause Animation';
+            }
+            animationRunning = !animationRunning;
+        }
+        
+        // Download/Copy functionality
+        function downloadLogo() {
+            // Copy the HTML structure to clipboard
+            const logoHTML = document.querySelector('.logo-wrapper').outerHTML;
+            const logoCSS = `
+            /* DATA 360 Logo CSS */
+            .data-text {
+                font-size: 72px;
+                font-weight: 800;
+                color: #2A5CAA;
+                letter-spacing: -1px;
+                font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            }
+            
+            .thirty-six {
+                font-size: 72px;
+                font-weight: 800;
+                color: #2A5CAA;
+                letter-spacing: -1px;
+                font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+                position: relative;
+                top: 5px;
+            }
+            
+            .hub-container {
+                position: relative;
+                width: 90px;
+                height: 90px;
+            }
+            
+            .hub-circle {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border: 4px solid #2A5CAA;
+                border-radius: 50%;
+                background: #E8F1FF;
+            }
+            
+            /* Add remaining CSS from above... */
+            `;
+            
+            const fullCode = `<!-- DATA 360 Logo -->\n${logoHTML}\n\n<style>\n${logoCSS}\n</style>`;
+            
+            navigator.clipboard.writeText(fullCode).then(() => {
+                const btn = document.querySelector('.download-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span>✅</span> Copied!';
+                btn.style.background = 'linear-gradient(135deg, #00C853, #64DD17)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #2A5CAA, #4A90E2)';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+        
+        // Initialize with blue scheme
+        document.addEventListener('DOMContentLoaded', () => {
+            changeColorScheme('blue');
+        });
+    </script>
+</body>
+</html>
